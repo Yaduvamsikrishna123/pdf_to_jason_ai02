@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-to-json-ai"
+version = "0.1.0"
+description = "Convert PDFs to structured JSON and generate questions using OpenRouter"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "isort",
+    "flake8"
+]
+
+[project.scripts]
+pdf-to-json-ai = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "data*"]
+
+tool.setuptools.package-dir = { "" = "." }
+
+[project.dependencies]
+fastapi = "^0.104.0"
+uvicorn = {extras = ["standard"], version = "^0.24.0"}
+pdfplumber = "^0.10.3"
+pymupdf = "^1.22.6"
+pytesseract = "^0.3.10"
+pdf2image = "^1.16.3"
+pillow = "^10.0.1"
+camelot-py = {extras = ["cv"], version = "^0.11.0"}
+opencv-python-headless = "^4.8.1.78"
+pymongo = "^4.5.0"
+requests = "^2.31.0"
+pandas = "^2.1.1"
+python-dotenv = "^1.0.0"
+python-multipart = "^0.0.6"
+langchain = "^1.0.2"
+openai = "^1.0.0"
+jinja2 = "^3.1.2"
+starlette = "^0.27.0"
+
+[tool.uv]
+package = true

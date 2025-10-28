@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# dotenv
+.env
+.env.*
+
+# logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# data / temp
+data/
+temp_*
+*.json
+
+# distribution
+build/
+dist/
+*.egg-info/
