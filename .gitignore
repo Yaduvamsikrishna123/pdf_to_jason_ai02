@@ -33,3 +33,39 @@ temp_*
 build/
 dist/
 *.egg-info/
+
+# LLM / model artifacts
+# Common model weight formats and caches — keep large binaries out of repo
+models/
+model/
+model_weights/
+checkpoints/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.tar
+*.tar.gz
+*.tgz
+*.ggml*
+
+# Tokenizer / cache
+tokenizers/
+tokenizer/
+.cache/
+.cache/huggingface/
+.cache/torch/
+hf_cache/
+
+# llama / llama.cpp build and models
+llama.cpp/
+llama_model/
+ggml-model-
+
+# API keys and secrets (already covered but keep explicit for LLM keys)
+.env.local
+*.key
+*.pem
+secrets.json
+api_keys/

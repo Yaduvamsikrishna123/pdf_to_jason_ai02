@@ -109,23 +109,50 @@ class PDFProcessor:
         return questions_by_topic
     
     def _generate_section_questions(self, text: str, context: str) -> List[Dict]:
-        """Generate questions for a section of text."""
-        # This is a placeholder - in a real implementation, you would use an LLM here
-        # For now, we'll return some sample questions
-        return [
-            {
-                "question": f"What is the main topic of the section: '{context}'?",
-                "answer": f"The section '{context}' discusses {context.lower()}",
-                "difficulty": "easy",
-                "type": "comprehension"
-            },
-            {
-                "question": f"Can you summarize the key points from the section: '{context}'?",
-                "answer": f"The section '{context}' covers important information about {context.lower()}",
-                "difficulty": "medium",
-                "type": "summary"
-            }
-        ]
+        """Generate questions for a section of text using LLM."""
+        from .llm_structure import generate_unique_questions
+        
+        # Create a simplified JSON structure for the LLM
+        section_json = {
+            "pages": [{"content": text}]
+        }
+        
+        try:
+            # Get questions from LLM
+            llm_response = generate_unique_questions(section_json)
+            
+            # The response should be a dictionary with questions organized by topic
+            if isinstance(llm_response, dict) and "general" in llm_response:
+                questions = llm_response["general"]
+                
+                # Add context to each question
+                for question in questions:
+                    question["context"] = context
+                
+                return questions
+            else:
+                print(f"Unexpected LLM response format: {llm_response}")
+                raise ValueError("Invalid response format from LLM")
+            
+        except Exception as e:
+            print(f"Error generating questions with LLM: {e}")
+            # Fallback to basic questions if LLM fails
+            return [
+                {
+                    "question": f"What is the main topic of the section: '{context}'?",
+                    "answer": f"The section discusses {context}",
+                    "context": context,
+                    "type": "fallback",
+                    "difficulty": "easy"
+                },
+                {
+                    "question": "Can you summarize the key points from this section?",
+                    "answer": "Please review the section for its key points",
+                    "context": context,
+                    "type": "open_ended",
+                    "difficulty": "medium"
+                }
+            ]
 
 def process_pdf_to_json(pdf_path: str) -> Dict[str, Any]:
     """Convert PDF to structured JSON with questions."""
